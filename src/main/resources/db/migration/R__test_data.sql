@@ -1,13 +1,4 @@
-CREATE TABLE IF NOT EXISTS persons
-(
-    name text NOT NULL,
-    surname text NOT NULL,
-    age int2 NOT NULL,
-    phone_number text NOT NULL,
-    city_of_living text NOT NULL,
-
-    PRIMARY KEY (name, surname, age)
-);
+TRUNCATE TABLE persons RESTART IDENTITY CASCADE;
 
 INSERT INTO persons (name, surname, age, phone_number, city_of_living) VALUES
                                                                            ('Ivan',     'Petrov',    25, '+7-900-111-22-33', 'Novosibirsk'),
