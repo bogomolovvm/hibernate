@@ -1,26 +1,16 @@
 package org.example.hibernate.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
 import org.example.hibernate.models.Person;
-import org.springframework.stereotype.Repository;
+import org.example.hibernate.models.PersonPK;
+import org.springframework.data.domain.Limit;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<Person, PersonPK> {
 
-    @PersistenceContext
-    private EntityManager em;
-
-    @Transactional()
-    public List<Person> getPersonsByCity(String city) {
-        return em.createQuery(
-                        "SELECT p FROM Person p WHERE p.cityOfLiving = :city ORDER BY p.cityOfLiving",
-                        Person.class)
-                .setParameter("city", city)
-                .getResultList();
-    }
-
+    List<Person> findByCityOfLiving(String cityOfLiving);
+    List<Person> findByPkAgeLessThanOrderByPkAgeAsc(Integer age);
+    Optional<Person> findByPkNameAndPkSurname(String name, String surname);
 }
