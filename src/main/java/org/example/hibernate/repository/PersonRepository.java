@@ -11,12 +11,12 @@ import java.util.Optional;
 
 public interface PersonRepository extends JpaRepository<Person, PersonPK> {
 
-    @Query("SELECT p FROM Person p WHERE p.cityOfLiving = :cityOfLiving")
+    @Query(value = "SELECT * FROM persons AS p WHERE p.city_of_living  = :cityOfLiving", nativeQuery = true)
     List<Person> findByCityOfLiving(String cityOfLiving);
 
-    @Query("SELECT p FROM Person p WHERE p.pk.age <= :age ORDER BY p.pk.age ASC")
+    @Query(value = "SELECT * FROM persons AS p WHERE p.age <= :age ORDER BY p.age ASC", nativeQuery = true)
     List<Person> findByPkAgeLessThanOrderByPkAgeAsc(Integer age);
 
-    @Query("SELECT p FROM Person p WHERE p.pk.name = :name AND p.pk.surname = :surname")
+    @Query(value = "SELECT * FROM persons AS p WHERE p.name = :name AND p.surname = :surname", nativeQuery = true)
     Optional<Person> findByPkNameAndPkSurname(String name, String surname);
 }
